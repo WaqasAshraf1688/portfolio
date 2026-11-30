@@ -122,50 +122,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── TRUSTED BY ───────────────────────────────── */}
-        <section aria-labelledby="trusted-title" className="relative border-t border-line py-20">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-gradient-to-b from-signal/[0.06] to-transparent" />
-          <div className="relative mx-auto max-w-7xl px-5 text-center">
-            <Reveal>
-              <h2 id="trusted-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Trusted by teams, proven in production.
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-mute">
-                {highlight.value} {highlight.label} for startups, agencies and product companies since 2018.
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <ul className="mt-12 flex flex-wrap items-start justify-center gap-6 rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-[#121821] to-panel px-6 py-10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] sm:px-10 xl:flex-nowrap xl:rounded-full">
-                {clients.map((c) => (
-                  <li key={c.name} title={c.name} className="group">
-                    {c.logo && c.shape === "wide" ? (
-                      <span
-                        className="flex h-14 items-center rounded-2xl px-4 shadow-lg ring-1 ring-white/10 transition group-hover:-translate-y-1"
-                        style={{ background: c.bg }}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={c.logo} alt={`${c.name} logo`} className="h-7 w-auto max-w-[150px] object-contain" loading="lazy" />
-                      </span>
-                    ) : c.logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={c.logo}
-                        alt={`${c.name} logo`}
-                        loading="lazy"
-                        className="h-14 w-14 rounded-2xl object-cover shadow-lg ring-1 ring-white/10 transition group-hover:-translate-y-1"
-                      />
-                    ) : (
-                      <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-signal to-cyan-500 text-2xl font-bold text-ink shadow-lg transition group-hover:-translate-y-1">
-                        {c.name[0].toUpperCase()}
-                      </span>
-                    )}
-                                      </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </section>
-
         {/* ── WORK ─────────────────────────────────────── */}
         <section id="work" className="scroll-mt-20 border-t border-line py-24">
           <div className="mx-auto max-w-6xl px-5">
@@ -400,6 +356,50 @@ export default function Home() {
               </Reveal>
 
             </div>
+          </div>
+        </section>
+
+        {/* ── TRUSTED BY ───────────────────────────────── */}
+        <section aria-labelledby="trusted-title" className="relative border-t border-line py-20">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-gradient-to-b from-signal/[0.06] to-transparent" />
+          <div className="relative mx-auto max-w-7xl px-5 text-center">
+            <Reveal>
+              <h2 id="trusted-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Trusted by teams, proven in production.
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-mute">
+                {highlight.value} {highlight.label} for startups, agencies and product companies since 2018.
+              </p>
+            </Reveal>
+            <Reveal delay={100}>
+              <ul className="mt-12 flex flex-wrap items-start justify-center gap-6 rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-[#121821] to-panel px-6 py-10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] sm:px-10 xl:flex-nowrap xl:rounded-full">
+                {clients.map((c) => (
+                  <li key={c.name} title={c.name} className="group">
+                    {c.logo && c.shape === "wide" ? (
+                      <span
+                        className="flex h-14 items-center rounded-2xl px-4 shadow-lg ring-1 ring-white/10 transition group-hover:-translate-y-1"
+                        style={{ background: c.bg }}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={c.logo} alt={`${c.name} logo`} className="h-7 w-auto max-w-[150px] object-contain" loading="lazy" />
+                      </span>
+                    ) : c.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={c.logo}
+                        alt={`${c.name} logo`}
+                        loading="lazy"
+                        className="h-14 w-14 rounded-2xl object-cover shadow-lg ring-1 ring-white/10 transition group-hover:-translate-y-1"
+                      />
+                    ) : (
+                      <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-signal to-cyan-500 text-2xl font-bold text-ink shadow-lg transition group-hover:-translate-y-1">
+                        {c.name[0].toUpperCase()}
+                      </span>
+                    )}
+                                      </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
