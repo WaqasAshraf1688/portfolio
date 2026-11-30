@@ -2,6 +2,7 @@ import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import ReviewSlider from "@/components/ReviewSlider";
+import FigmaToProd from "@/components/FigmaToProd";
 import {
   site,
   highlight,
@@ -401,6 +402,7 @@ export default function Home() {
             <Reveal>
               <SectionLabel n="05">About</SectionLabel>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">From Figma to production.</h2>
+              <FigmaToProd className="mt-10 w-full max-w-md" />
             </Reveal>
             <div>
               <Reveal delay={80} className="space-y-5 text-lg leading-relaxed text-mute">
