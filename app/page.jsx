@@ -127,26 +127,38 @@ export default function Home() {
         </section>
 
         {/* ── TRUSTED BY ───────────────────────────────── */}
-        <section aria-label="Trusted by" className="border-t border-line bg-panel/40 py-10">
-          <div className="mx-auto max-w-6xl px-5">
-            <p className="text-center font-mono text-xs tracking-widest text-mute uppercase">Trusted by</p>
-            <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-              {clients.map((c) => (
-                <li key={c.name} className="opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0">
-                  {c.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.logo} alt={c.name} className="h-8 w-auto max-w-[160px] object-contain" />
-                  ) : (
-                    <span className="flex items-center gap-2.5 text-white">
-                      <span className="grid h-8 w-8 place-items-center rounded-lg border border-white/20 font-mono text-sm font-bold">
+        <section aria-labelledby="trusted-title" className="relative border-t border-line py-20">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-gradient-to-b from-signal/[0.06] to-transparent" />
+          <div className="relative mx-auto max-w-6xl px-5 text-center">
+            <Reveal>
+              <h2 id="trusted-title" className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Trusted by teams, proven in production.
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-mute">
+                {highlight.value} {highlight.label} for startups, agencies and product companies since 2018.
+              </p>
+            </Reveal>
+            <Reveal delay={100}>
+              <ul className="mt-12 flex flex-wrap items-start justify-center gap-x-10 gap-y-8 rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-[#121821] to-panel px-8 py-10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] sm:gap-x-14 sm:rounded-full sm:px-14">
+                {clients.map((c) => (
+                  <li key={c.name} className="group flex w-28 flex-col items-center gap-3">
+                    {c.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={c.logo}
+                        alt={`${c.name} logo`}
+                        className="h-16 w-16 rounded-2xl bg-white object-contain p-1 shadow-lg ring-1 ring-white/10 transition group-hover:-translate-y-1"
+                      />
+                    ) : (
+                      <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-signal to-cyan-500 text-2xl font-bold text-ink shadow-lg transition group-hover:-translate-y-1">
                         {c.name[0].toUpperCase()}
                       </span>
-                      <span className="text-lg font-semibold tracking-tight">{c.name}</span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+                    )}
+                    <span className="text-xs leading-tight font-medium text-white/80">{c.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
