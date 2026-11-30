@@ -9,31 +9,51 @@ export const site = {
   role: "Full Stack Developer",
   tagline: "I build fast, secure SaaS with Next.js & Node.js.",
   intro:
-    "MERN & Next.js developer who takes products from the first Figma screen to production — responsive front-ends, secure APIs, and well-structured databases.",
+    "Full Stack Developer specialising in the MERN stack and Next.js — from responsive interfaces built from Figma, to secure REST APIs, MongoDB data models and production deployments.",
   location: "Lahore, Pakistan · Remote (US-friendly hours)",
   email: "waqasashraf1688@gmail.com",
   github: "https://github.com/WaqasAshraf1688",
   linkedin: "https://www.linkedin.com/in/waqas-ashraf-full-stack-developer/",
-  // Put your resume at /public/resume.pdf and set this to "/resume.pdf".
-  // Leave as null to hide the button.
-  resumeUrl: null,
-  // Used for SEO / link previews. Update after you deploy.
+  // Lives in /public. Set to null to hide the button.
+  resumeUrl: "/Muhammad_Waqas_Ashraf_CV.pdf",
   url: "https://waqas-ashraf.vercel.app",
 };
 
+export const stats = [
+  { value: "8+", label: "years building for the web" },
+  { value: "5", label: "companies & long-term clients" },
+  { value: "7", label: "platforms & sites shipped" },
+];
+
 export const projects = [
+  {
+    name: "Senifone",
+    kind: "E-commerce + companion app",
+    summary:
+      "Web platform for a smartphone brand built for seniors: an online store for the Senifone S1 and a family Companion App with real-time location, SOS and battery alerts.",
+    role: "Full Stack Developer (Feb 2025 – present). Building and maintaining the platform, integrating AI features with the OpenAI API, and owning performance work and production deployments.",
+    highlights: [
+      "Online store for the Senifone S1",
+      "Companion App: real-time location, SOS & battery alerts",
+      "AI features integrated with the OpenAI API",
+    ],
+    stack: ["Next.js", "React", "Node.js", "MongoDB", "OpenAI API"],
+    live: null,
+    code: null,
+    accent: "from-amber-300/25 to-emerald-400/10",
+  },
   {
     name: "rootCapture",
     kind: "Cybersecurity training platform",
     summary:
       "A live-fire cybersecurity training platform where learners practice on real attack-and-defend scenarios.",
-    role: "Built front-end interfaces, REST APIs, and database integrations across the MERN stack.",
+    role: "MERN Stack Developer (Feb 2024 – Feb 2025). Built full-stack features — front-end interfaces, REST APIs and database integrations — and improved stability through refactoring and bug fixes.",
     highlights: [
       "Responsive React interfaces for training content and labs",
       "REST APIs in Node.js / Express connected to MongoDB",
-      "Feature work on a live product used by real customers",
+      "Performance & stability improvements via refactoring",
     ],
-    stack: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
+    stack: ["React", "Node.js", "Express", "MongoDB"],
     live: "https://www.rootcapture.com",
     code: null,
     accent: "from-emerald-400/30 to-cyan-400/10",
@@ -42,14 +62,14 @@ export const projects = [
     name: "Cybenty",
     kind: "Cybersecurity tools platform",
     summary:
-      "A suite of free security tools: breach checks, stealer-log scanning, password testing, risk assessment, and encrypted secret sharing.",
-    role: "Full-stack development of security tools with a focus on safe handling of sensitive user data.",
+      "A suite of free security tools: breach checks, stealer-log scanning, password testing, risk assessment and encrypted one-time secret sharing.",
+    role: "Delivered at Stallions Digital Solution — built the platform's interfaces and integrated its tools through REST APIs.",
     highlights: [
       "Breach-check and stealer-log scanning tools",
-      "Password strength testing and risk assessment flows",
-      "Encrypted, self-destructing secret sharing",
+      "Password strength testing and risk assessment",
+      "Encrypted, one-time secret sharing",
     ],
-    stack: ["Next.js", "Node.js", "MongoDB", "Tailwind CSS"],
+    stack: ["React", "Next.js", "Node.js"],
     // TODO: add the Cybenty URL
     live: null,
     code: null,
@@ -59,58 +79,123 @@ export const projects = [
     name: "Denka CRM",
     kind: "Sales & lead management dashboard",
     summary:
-      "A CRM dashboard for contacts, leads, sales, and activities, with revenue analytics and role-based access.",
-    role: "Designed and built the full app — UI, API, data model, and access control.",
+      "A CRM dashboard for contacts, leads, sales and activities, with revenue analytics and role-based access.",
+    role: "Delivered at Stallions Digital Solution — built the React front-end and dashboard views.",
     highlights: [
-      "Revenue analytics, lead-source breakdown, and conversion tracking",
-      "Role-based access enforced on the server, not just the UI",
-      "Deployed on Vercel",
+      "Revenue analytics and lead-source breakdown",
+      "Conversion tracking across the sales pipeline",
+      "Role-based access for different team members",
     ],
-    stack: ["Next.js", "React", "Node.js", "MongoDB", "Tailwind CSS"],
+    stack: ["React", "Vercel"],
     live: "https://denka-crm.vercel.app",
     code: null,
     accent: "from-violet-400/30 to-emerald-400/10",
   },
 ];
 
+// Smaller client websites shown as compact cards
+export const moreWork = [
+  { name: "Neuromorphica", kind: "Corporate website", stack: "React · Next.js · Tailwind" },
+  { name: "Super Solution", kind: "Agency website", stack: "React · Next.js · Tailwind" },
+  { name: "LAWD", kind: "Real estate website", stack: "React · Next.js · Tailwind" },
+];
+
+export const experience = [
+  {
+    role: "Full Stack Developer",
+    company: "Senifone",
+    period: "Feb 2025 – Present",
+    type: "Freelance · Remote",
+    points: [
+      "Develop and maintain scalable web apps with the MERN stack and Next.js",
+      "Integrate AI features using the OpenAI API",
+      "Own debugging, performance optimisation and production deployments",
+    ],
+  },
+  {
+    role: "MERN Stack Developer",
+    company: "rootCapture",
+    period: "Feb 2024 – Feb 2025",
+    type: "Freelance · Remote",
+    points: [
+      "Built full-stack features for a live-fire cybersecurity training platform",
+      "Developed front-end interfaces, REST APIs and database integrations",
+    ],
+  },
+  {
+    role: "Frontend Developer",
+    company: "Stallions Digital Solution",
+    period: "Jun 2021 – Dec 2023",
+    type: "Contract · Remote",
+    points: [
+      "Converted Figma designs into pixel-perfect, reusable React components",
+      "Delivered projects including Cybenty and Denka CRM",
+    ],
+  },
+  {
+    role: "Web Developer",
+    company: "Techstersol",
+    period: "May 2019 – Jun 2021",
+    type: "Full-time · Hybrid",
+    points: [
+      "Moved client projects from static sites to dynamic React applications",
+      "Integrated third-party APIs and booking forms; improved speed and SEO",
+    ],
+  },
+  {
+    role: "Associate Web Developer",
+    company: "Techstersol",
+    period: "Jan 2018 – May 2019",
+    type: "Part-time · Hybrid",
+    points: ["Built business websites and landing pages with HTML, CSS, Bootstrap and WordPress"],
+  },
+  {
+    role: "Web Development Intern",
+    company: "Vgloxx",
+    period: "Jul 2017 – Dec 2017",
+    type: "Internship · Lahore",
+    points: ["Built responsive pages and assisted with updates, testing and bug fixes"],
+  },
+];
+
 export const services = [
   {
     title: "SaaS & Web Apps",
-    text: "Complete products from front-end to database — auth, dashboards, APIs, payments.",
+    text: "Complete products from front-end to database — auth, dashboards, APIs, deployments.",
     icon: "layers",
   },
   {
     title: "Figma → Next.js",
-    text: "Pixel-perfect, responsive Next.js + Tailwind sites that score high on Lighthouse.",
+    text: "Pixel-perfect, responsive Next.js + Tailwind sites built from your designs.",
     icon: "pen",
   },
   {
     title: "AI Integration",
-    text: "Add AI features to existing products — assistants, summaries, smart search.",
+    text: "Add AI features to existing products with the OpenAI API — assistants, summaries, smart search.",
     icon: "spark",
   },
   {
     title: "Secure by Default",
-    text: "Server-side auth & role checks, input validation, secrets kept out of Git.",
+    text: "JWT & role-based access checked on the server, input validation, secrets kept out of Git.",
     icon: "shield",
   },
   {
     title: "Fix & Optimize",
-    text: "Critical bug fixes, faster page loads, and cleanup of existing codebases.",
+    text: "Debugging, refactoring, faster page loads and cross-browser fixes for existing codebases.",
     icon: "bolt",
   },
   {
     title: "Deploy & Maintain",
-    text: "Vercel and cloud deployments, environment setup, and ongoing maintenance.",
+    text: "Vercel and AWS deployments, environment setup and ongoing maintenance.",
     icon: "cloud",
   },
 ];
 
 export const stack = {
-  Frontend: ["React.js", "Next.js", "JavaScript", "Tailwind CSS", "HTML / CSS"],
-  Backend: ["Node.js", "Express.js", "REST APIs", "JWT Auth", "PHP"],
-  Database: ["MongoDB", "Mongoose"],
-  "Tools & Cloud": ["Git", "GitHub", "Vercel", "Figma", "Postman"],
+  Frontend: ["React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Bootstrap"],
+  Backend: ["Node.js", "Express.js", "REST APIs", "JWT & RBAC", "PHP"],
+  "Data & AI": ["MongoDB", "Data modelling", "OpenAI API"],
+  "Tools & Cloud": ["Git & GitHub", "Vercel", "AWS", "Postman", "Figma", "WordPress"],
 };
 
 export const securityChecklist = [
@@ -119,4 +204,19 @@ export const securityChecklist = [
   "Every request validated before it reaches MongoDB",
   "Packages vetted before install",
   "AI-written code reviewed like a teammate's PR",
+];
+
+export const education = {
+  degree: "BSc Computer Science",
+  school: "University of Central Punjab (UCP), Lahore",
+  period: "2016 – 2020",
+  courses: ["Data Structures & Algorithms", "Database Systems", "OOP", "Artificial Intelligence", "HCI"],
+};
+
+export const training = [
+  "React.js",
+  "Next.js – Full Stack Development",
+  "Node.js, Express & MongoDB Bootcamp",
+  "Modern JavaScript (ES6+)",
+  "AI Integration for Web Apps (OpenAI API)",
 ];

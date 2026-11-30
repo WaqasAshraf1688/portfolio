@@ -1,10 +1,22 @@
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
-import { site, projects, services, stack, securityChecklist } from "@/data/site";
+import {
+  site,
+  stats,
+  projects,
+  moreWork,
+  experience,
+  services,
+  stack,
+  securityChecklist,
+  education,
+  training,
+} from "@/data/site";
 
 const nav = [
   ["Work", "#work"],
+  ["Experience", "#experience"],
   ["Services", "#services"],
   ["Stack", "#stack"],
   ["About", "#about"],
@@ -85,8 +97,15 @@ export default function Home() {
                 Get in touch
               </a>
               {site.resumeUrl && (
-                <a href={site.resumeUrl} className="px-3 py-3 text-sm text-mute underline-offset-4 hover:text-white hover:underline">
-                  Download résumé
+                <a
+                  href={site.resumeUrl}
+                  download
+                  className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold transition hover:border-white/30"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                    <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
+                  </svg>
+                  Download CV
                 </a>
               )}
               <div className="ml-1 flex gap-1">
@@ -98,6 +117,18 @@ export default function Home() {
                 </a>
               </div>
             </div>
+
+            <dl className="mt-16 grid max-w-3xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+              {stats.map((s) => (
+                <div key={s.label} className="bg-panel/90 px-4 py-5 sm:px-6">
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="text-2xl font-bold sm:text-3xl">
+                    <span className="text-signal">{s.value}</span>
+                  </dd>
+                  <p className="mt-1 text-xs leading-snug text-mute sm:text-sm">{s.label}</p>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
@@ -159,6 +190,57 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
+
+            <Reveal className="mt-12">
+              <p className="mb-4 font-mono text-xs tracking-widest text-mute uppercase">More client websites</p>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {moreWork.map((w) => (
+                  <div key={w.name} className="rounded-xl border border-line bg-panel p-5 transition hover:border-white/15">
+                    <p className="font-semibold">{w.name}</p>
+                    <p className="mt-1 text-sm text-mute">{w.kind}</p>
+                    <p className="mt-3 font-mono text-xs text-signal/80">{w.stack}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── EXPERIENCE ───────────────────────────────── */}
+        <section id="experience" className="scroll-mt-20 border-t border-line py-24">
+          <div className="mx-auto max-w-6xl px-5">
+            <Reveal>
+              <SectionLabel n="02">Experience</SectionLabel>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">8+ years, intern to full stack.</h2>
+            </Reveal>
+            <ol className="relative mt-14 border-l border-line pl-8 sm:ml-2">
+              {experience.map((e, i) => (
+                <Reveal as="li" key={e.role + e.period} delay={i * 50} className="relative pb-12 last:pb-0">
+                  <span
+                    className={`absolute top-1.5 -left-[37px] h-2.5 w-2.5 rounded-full ring-4 ring-ink ${i === 0 ? "bg-signal" : "bg-line"}`}
+                  />
+                  <div className="grid gap-2 sm:grid-cols-[200px_1fr] sm:gap-8">
+                    <div>
+                      <p className="font-mono text-xs text-mute">{e.period}</p>
+                      <p className="mt-1 text-xs text-mute/70">{e.type}</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">
+                        {e.role} <span className="text-mute">·</span> <span className="text-signal">{e.company}</span>
+                      </h3>
+                      <ul className="mt-3 space-y-1.5">
+                        {e.points.map((p) => (
+                          <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-mute">
+                            <span className="text-signal/70">–</span>
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -166,7 +248,7 @@ export default function Home() {
         <section id="services" className="scroll-mt-20 border-t border-line py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
-              <SectionLabel n="02">Services</SectionLabel>
+              <SectionLabel n="03">Services</SectionLabel>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How I can help.</h2>
             </Reveal>
             <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -207,7 +289,7 @@ export default function Home() {
         <section id="stack" className="scroll-mt-20 border-t border-line py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
-              <SectionLabel n="03">Tech stack</SectionLabel>
+              <SectionLabel n="04">Tech stack</SectionLabel>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Tools I ship with.</h2>
             </Reveal>
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -232,24 +314,52 @@ export default function Home() {
         <section id="about" className="scroll-mt-20 border-t border-line py-24">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.4fr]">
             <Reveal>
-              <SectionLabel n="04">About</SectionLabel>
+              <SectionLabel n="05">About</SectionLabel>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">From Figma to production.</h2>
             </Reveal>
-            <Reveal delay={80} className="space-y-5 text-lg leading-relaxed text-mute">
-              <p>
-                I’m a full stack developer based in Lahore, currently building at{" "}
-                <span className="text-white">Senifone</span>, with a CS background from the{" "}
-                <span className="text-white">University of Central Punjab</span>.
-              </p>
-              <p>
-                I’ve shipped features for live SaaS platforms used by real customers — reducing page load times, fixing
-                critical production bugs, and designing authentication systems, admin dashboards, and REST APIs.
-              </p>
-              <p>
-                I care about clean, maintainable code, clear communication, and hitting deadlines. I work comfortably
-                with US and European teams across time zones.
-              </p>
-            </Reveal>
+            <div>
+              <Reveal delay={80} className="space-y-5 text-lg leading-relaxed text-mute">
+                <p>
+                  I’m a full stack developer based in Lahore, currently building at{" "}
+                  <span className="text-white">Senifone</span>. I started in 2017 hand-coding HTML and WordPress sites,
+                  moved into React, and today build full SaaS products with Next.js, Node.js and MongoDB.
+                </p>
+                <p>
+                  Recent work includes a live-fire cybersecurity training platform, a cybersecurity tools platform and a
+                  CRM dashboard — plus AI features built on the OpenAI API.
+                </p>
+                <p>
+                  I’m known for clean, maintainable code, clear communication and reliable delivery against deadlines.
+                </p>
+              </Reveal>
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+                <Reveal delay={120} className="rounded-2xl border border-line bg-panel p-6">
+                  <p className="font-mono text-xs tracking-widest text-mute uppercase">Education</p>
+                  <p className="mt-3 font-semibold">{education.degree}</p>
+                  <p className="text-sm text-mute">{education.school}</p>
+                  <p className="mt-1 font-mono text-xs text-signal/80">{education.period}</p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {education.courses.map((c) => (
+                      <span key={c} className="rounded border border-line px-2 py-0.5 text-xs text-mute">
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
+                <Reveal delay={160} className="rounded-2xl border border-line bg-panel p-6">
+                  <p className="font-mono text-xs tracking-widest text-mute uppercase">Professional development</p>
+                  <ul className="mt-3 space-y-2">
+                    {training.map((t) => (
+                      <li key={t} className="flex gap-2.5 text-sm">
+                        <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -258,7 +368,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-5">
             <div className="grid gap-12 rounded-3xl border border-line bg-panel p-7 sm:p-12 lg:grid-cols-[1fr_1.2fr]">
               <Reveal>
-                <SectionLabel n="05">Contact</SectionLabel>
+                <SectionLabel n="06">Contact</SectionLabel>
                 <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">Let’s build something great.</h2>
                 <p className="mt-4 text-mute">
                   Open to full-time roles and freelance projects. I usually reply within 24 hours.
