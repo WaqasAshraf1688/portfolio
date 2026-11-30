@@ -133,65 +133,106 @@ export default function Home() {
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Production apps, real users.</h2>
             </Reveal>
 
-            <div className="mt-14 space-y-8">
-              {projects.map((p, i) => (
-                <Reveal key={p.name} delay={60}>
-                  <article className="group relative overflow-hidden rounded-2xl border border-line bg-panel p-6 transition hover:border-white/15 sm:p-10">
-                    <div className={`pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gradient-to-br ${p.accent} opacity-60 blur-3xl transition group-hover:opacity-100`} />
-                    <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-                      <div>
-                        <p className="font-mono text-xs text-mute">
-                          {String(i + 1).padStart(2, "0")} · {p.kind}
-                        </p>
-                        <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{p.name}</h3>
-                        <p className="mt-4 leading-relaxed text-white/80">{p.summary}</p>
-                        <p className="mt-4 text-sm leading-relaxed text-mute">
+            <div className="mt-14 grid gap-6 md:grid-cols-2">
+              {projects.map((p, i) => {
+                const domain = p.live ? new URL(p.live).hostname.replace(/^www\./, "") : null;
+                return (
+                  <Reveal key={p.name} delay={(i % 2) * 80} className="h-full">
+                    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_30px_60px_-30px_rgba(52,211,153,0.25)]">
+                      {/* browser chrome */}
+                      <div className="flex items-center gap-3 border-b border-line bg-[#0b0f14] px-4 py-3">
+                        <div className="flex gap-1.5" aria-hidden="true">
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
+                        </div>
+                        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-md border border-line bg-panel px-3 py-1 font-mono text-[11px] text-mute">
+                          <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 text-signal" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                            <rect x="5" y="11" width="14" height="9" rx="2" />
+                            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                          </svg>
+                          <span className="truncate">{domain ?? p.name.toLowerCase().replace(/\s+/g, "-")}</span>
+                        </div>
+                        <span className="font-mono text-[11px] text-white/30">{String(i + 1).padStart(2, "0")}</span>
+                      </div>
+
+                      <div className="relative flex flex-1 flex-col p-6 sm:p-8">
+                        <div className={`pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-gradient-to-br ${p.accent} opacity-40 blur-3xl transition group-hover:opacity-90`} />
+
+                        <div className="relative flex items-center gap-4">
+                          {p.logo ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={p.logo} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-white/10" />
+                          ) : (
+                            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-400 to-emerald-400 text-lg font-bold text-ink">
+                              {p.name[0]}
+                            </span>
+                          )}
+                          <div className="min-w-0">
+                            <p className="font-mono text-xs text-mute">{p.kind}</p>
+                            <h3 className="text-2xl font-bold">{p.name}</h3>
+                          </div>
+                        </div>
+
+                        <p className="relative mt-5 leading-relaxed text-white/80">{p.summary}</p>
+                        <p className="relative mt-3 text-sm leading-relaxed text-mute">
                           <span className="font-semibold text-white/90">My role: </span>
                           {p.role}
                         </p>
-                        <div className="mt-6 flex flex-wrap gap-2">
-                          {p.stack.map((t) => (
-                            <span key={t} className="rounded-md border border-line bg-ink/60 px-2.5 py-1 font-mono text-xs text-mute">
-                              {t}
-                            </span>
+
+                        <ul className="relative mt-5 space-y-2 rounded-xl border border-line bg-ink/60 p-4 text-sm">
+                          {p.highlights.map((h) => (
+                            <li key={h} className="flex gap-2.5 text-white/85">
+                              <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+                              <span>{h}</span>
+                            </li>
                           ))}
-                        </div>
-                        <div className="mt-8 flex flex-wrap gap-3">
-                          {p.live && (
-                            <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-white/85">
-                              Live site <Icon name="arrow" className="h-4 w-4" />
-                            </a>
-                          )}
-                          {p.code && (
-                            <a href={p.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2 text-sm font-semibold transition hover:border-white/30">
-                              <Icon name="github" className="h-4 w-4" /> Code
-                            </a>
-                          )}
+                        </ul>
+
+                        <div className="relative mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
+                          <div className="flex flex-wrap gap-1.5">
+                            {p.stack.map((t) => (
+                              <span key={t} className="rounded-md border border-line bg-ink/60 px-2 py-0.5 font-mono text-[11px] text-mute">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="flex gap-2">
+                            {p.code && (
+                              <a href={p.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-semibold transition hover:border-white/30">
+                                <Icon name="github" className="h-4 w-4" /> Code
+                              </a>
+                            )}
+                            {p.live && (
+                              <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-signal">
+                                Live site <Icon name="arrow" className="h-4 w-4" />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
-                      <ul className="space-y-3 self-center rounded-xl border border-line bg-ink/70 p-5 font-mono text-sm">
-                        <li className="text-xs text-mute">// highlights</li>
-                        {p.highlights.map((h) => (
-                          <li key={h} className="flex gap-3 text-white/85">
-                            <span className="text-signal">→</span>
-                            <span>{h}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
+                    </article>
+                  </Reveal>
+                );
+              })}
             </div>
 
             <Reveal className="mt-12">
               <p className="mb-4 font-mono text-xs tracking-widest text-mute uppercase">More client websites</p>
               <div className="grid gap-4 sm:grid-cols-3">
                 {moreWork.map((w) => (
-                  <div key={w.name} className="rounded-xl border border-line bg-panel p-5 transition hover:border-white/15">
-                    <p className="font-semibold">{w.name}</p>
-                    <p className="mt-1 text-sm text-mute">{w.kind}</p>
-                    <p className="mt-3 font-mono text-xs text-signal/80">{w.stack}</p>
+                  <div key={w.name} className="group overflow-hidden rounded-xl border border-line bg-panel transition hover:-translate-y-0.5 hover:border-white/15">
+                    {w.logo && (
+                      <div className="flex h-20 items-center justify-center border-b border-line" style={{ background: w.bg }}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={w.logo} alt={`${w.name} logo`} className="h-8 w-auto max-w-[70%] object-contain" loading="lazy" />
+                      </div>
+                    )}
+                    <div className="p-5">
+                      <p className="font-semibold">{w.name}</p>
+                      <p className="mt-1 text-sm text-mute">{w.kind}</p>
+                      <p className="mt-3 font-mono text-xs text-signal/80">{w.stack}</p>
+                    </div>
                   </div>
                 ))}
               </div>

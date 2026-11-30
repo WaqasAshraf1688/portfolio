@@ -39,6 +39,7 @@ export const clients = [
 export const projects = [
   {
     name: "Senifone",
+    logo: "/logos/senifone.png",
     kind: "E-commerce + companion app",
     summary:
       "Web platform for a smartphone brand built for seniors: an online store for the Senifone S1 and a family Companion App with real-time location, SOS and battery alerts.",
@@ -55,6 +56,7 @@ export const projects = [
   },
   {
     name: "rootCapture",
+    logo: "/logos/rootcapture.png",
     kind: "Cybersecurity training platform",
     summary:
       "A live-fire cybersecurity training platform where learners practice on real attack-and-defend scenarios.",
@@ -71,6 +73,7 @@ export const projects = [
   },
   {
     name: "Cybenty",
+    logo: "/logos/cybenty-icon.png",
     kind: "Cybersecurity tools platform",
     summary:
       "A suite of free security tools: breach checks, stealer-log scanning, password testing, risk assessment and encrypted one-time secret sharing.",
@@ -87,6 +90,7 @@ export const projects = [
   },
   {
     name: "Denka CRM",
+    logo: null,
     kind: "Sales & lead management dashboard",
     summary:
       "A CRM dashboard for contacts, leads, sales and activities, with revenue analytics and role-based access.",
@@ -105,9 +109,9 @@ export const projects = [
 
 // Smaller client websites shown as compact cards
 export const moreWork = [
-  { name: "Neuromorphica", kind: "Corporate website", stack: "React · Next.js · Tailwind" },
-  { name: "Super Solution", kind: "Agency website", stack: "React · Next.js · Tailwind" },
-  { name: "LAWD", kind: "Real estate website", stack: "React · Next.js · Tailwind" },
+  { name: "Neuromorphica", logo: "/logos/neuromorphica.png", bg: "#ffffff", kind: "Corporate website", stack: "React · Next.js · Tailwind" },
+  { name: "Super Solution", logo: "/logos/super-solution.png", bg: "#000000", kind: "Agency website", stack: "React · Next.js · Tailwind" },
+  { name: "LAWD", logo: "/logos/lawd.png", bg: "#ffffff", kind: "Real estate website", stack: "React · Next.js · Tailwind" },
 ];
 
 export const experience = [
