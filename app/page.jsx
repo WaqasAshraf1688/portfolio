@@ -3,7 +3,8 @@ import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import {
   site,
-  stats,
+  highlight,
+  clients,
   projects,
   moreWork,
   experience,
@@ -118,17 +119,34 @@ export default function Home() {
               </div>
             </div>
 
-            <dl className="mt-16 grid max-w-3xl grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
-              {stats.map((s) => (
-                <div key={s.label} className="bg-panel/90 px-4 py-5 sm:px-6">
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-2xl font-bold sm:text-3xl">
-                    <span className="text-signal">{s.value}</span>
-                  </dd>
-                  <p className="mt-1 text-xs leading-snug text-mute sm:text-sm">{s.label}</p>
-                </div>
+            <div className="mt-14 inline-flex items-center gap-4 rounded-2xl border border-line bg-panel/80 px-6 py-4">
+              <span className="text-4xl font-bold text-signal sm:text-5xl">{highlight.value}</span>
+              <span className="max-w-[9rem] text-sm leading-snug text-mute">{highlight.label}</span>
+            </div>
+          </div>
+        </section>
+
+        {/* ── TRUSTED BY ───────────────────────────────── */}
+        <section aria-label="Trusted by" className="border-t border-line bg-panel/40 py-10">
+          <div className="mx-auto max-w-6xl px-5">
+            <p className="text-center font-mono text-xs tracking-widest text-mute uppercase">Trusted by</p>
+            <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+              {clients.map((c) => (
+                <li key={c.name} className="opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0">
+                  {c.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={c.logo} alt={c.name} className="h-8 w-auto max-w-[160px] object-contain" />
+                  ) : (
+                    <span className="flex items-center gap-2.5 text-white">
+                      <span className="grid h-8 w-8 place-items-center rounded-lg border border-white/20 font-mono text-sm font-bold">
+                        {c.name[0].toUpperCase()}
+                      </span>
+                      <span className="text-lg font-semibold tracking-tight">{c.name}</span>
+                    </span>
+                  )}
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
 
@@ -376,6 +394,15 @@ export default function Home() {
                 <div className="mt-8 space-y-3 text-sm">
                   <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-white/90 hover:text-signal">
                     <Icon name="mail" className="h-4 w-4 text-signal" /> {site.email}
+                  </a>
+                  <a href={site.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-white/90 hover:text-signal">
+                    <Icon name="whatsapp" className="h-4 w-4 text-signal" /> WhatsApp · {site.phone}
+                  </a>
+                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 text-white/90 hover:text-signal">
+                    <Icon name="phone" className="h-4 w-4 text-signal" /> Call · {site.phone}
+                  </a>
+                  <a href={site.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-white/90 hover:text-signal">
+                    <Icon name="github" className="h-4 w-4 text-signal" /> GitHub
                   </a>
                   <a href={site.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-white/90 hover:text-signal">
                     <Icon name="linkedin" className="h-4 w-4 text-signal" /> LinkedIn

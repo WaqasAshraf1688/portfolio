@@ -12,17 +12,26 @@ export const site = {
     "Full Stack Developer specialising in the MERN stack and Next.js — from responsive interfaces built from Figma, to secure REST APIs, MongoDB data models and production deployments.",
   location: "Lahore, Pakistan · Remote (US-friendly hours)",
   email: "waqasashraf1688@gmail.com",
-  github: "https://github.com/WaqasAshraf1688",
+  github: "https://github.com/waqasashraf26",
+  phone: "+92 317 6862141",
+  whatsapp: "https://wa.me/923176862141",
   linkedin: "https://www.linkedin.com/in/waqas-ashraf-full-stack-developer/",
   // Lives in /public. Set to null to hide the button.
   resumeUrl: "/Muhammad_Waqas_Ashraf_CV.pdf",
   url: "https://waqas-ashraf.vercel.app",
 };
 
-export const stats = [
-  { value: "8+", label: "years building for the web" },
-  { value: "5", label: "companies & long-term clients" },
-  { value: "7", label: "platforms & sites shipped" },
+export const highlight = { value: "17+", label: "projects delivered successfully" };
+
+// "Trusted by" strip. To show a real logo, put the file in /public/logos/
+// (SVG or PNG, ideally white/light on transparent) and set `logo` to its path,
+// e.g. logo: "/logos/senifone.svg". Without a logo the name is shown as a wordmark.
+export const clients = [
+  { name: "Senifone", logo: null },
+  { name: "rootCapture", logo: null },
+  { name: "Stallions Digital Solution", logo: null },
+  { name: "Techstersol", logo: null },
+  { name: "Vgloxx", logo: null },
 ];
 
 export const projects = [
