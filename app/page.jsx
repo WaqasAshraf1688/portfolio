@@ -119,10 +119,6 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-14 inline-flex items-center gap-4 rounded-2xl border border-line bg-panel/80 px-6 py-4">
-              <span className="text-4xl font-bold text-signal sm:text-5xl">{highlight.value}</span>
-              <span className="max-w-[9rem] text-sm leading-snug text-mute">{highlight.label}</span>
-            </div>
           </div>
         </section>
 
