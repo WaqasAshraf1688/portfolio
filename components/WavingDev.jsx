@@ -1,14 +1,18 @@
 // Original cartoon developer who waves hello. Pure SVG + CSS animation
 // (see .wd-* classes in globals.css), so it is crisp and costs no image loads.
 export default function WavingDev({ className = "" }) {
-  const skin = "#d9a273";
-  const skinShade = "#c48a5c";
-  const hair = "#1d1714";
-  const hoodie = "#10b981";
-  const hoodieDark = "#0b8f64";
+  const skin = "#d39a6c";
+  const skinShade = "#b97f55";
+  const hair = "#231a15";
+  const beard = "#1f1713";
+  const suit = "#3e5266";
+  const suitDark = "#2e3e4f";
+  const shirt = "#f4f6f8";
+  const tie = "#2ba3d6";
+  const tieStripe = "#1b6f99";
 
   return (
-    <svg viewBox="0 0 420 460" className={className} role="img" aria-label="Cartoon of Waqas waving hello">
+    <svg viewBox="0 0 420 460" className={className} role="img" aria-label="Cartoon of Muhammad Waqas Ashraf waving hello">
       <defs>
         <radialGradient id="wd-bg" cx="50%" cy="55%" r="50%">
           <stop offset="0" stopColor="#34d399" stopOpacity=".28" />
@@ -39,21 +43,30 @@ export default function WavingDev({ className = "" }) {
       </g>
 
       <g clipPath="url(#wd-clip)">
-        {/* body / hoodie */}
-        <path d="M100 470 C100 360 140 318 210 318 C280 318 320 360 320 470 Z" fill={hoodie} />
-        <path d="M170 322 C178 352 242 352 250 322 C238 330 182 330 170 322 Z" fill={hoodieDark} />
-        {/* hoodie strings */}
-        <path d="M192 340 L188 386" stroke="#e6edf3" strokeWidth="3" strokeLinecap="round" />
-        <path d="M228 340 L232 386" stroke="#e6edf3" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="188" cy="389" r="3.5" fill="#e6edf3" />
-        <circle cx="232" cy="389" r="3.5" fill="#e6edf3" />
-        {/* chest logo */}
-        <text x="210" y="425" textAnchor="middle" fontFamily="ui-monospace,monospace" fontSize="18" fontWeight="700" fill="#07090c" opacity=".55">
-          {"</>"}
-        </text>
+        {/* body — suit jacket */}
+        <path d="M100 470 C100 360 140 318 210 318 C280 318 320 360 320 470 Z" fill={suit} />
+        {/* shirt V */}
+        <path d="M178 320 L210 410 L242 320 Z" fill={shirt} />
+        {/* collar points */}
+        <path d="M178 320 L196 352 L210 332 Z" fill="#ffffff" />
+        <path d="M242 320 L224 352 L210 332 Z" fill="#ffffff" />
+        {/* tie */}
+        <g>
+          <path d="M202 334 L218 334 L222 346 L210 352 L198 346 Z" fill={tie} />
+          <path d="M200 350 L220 350 L230 430 L210 452 L190 430 Z" fill={tie} />
+          <g stroke={tieStripe} strokeWidth="4">
+            <path d="M193 372 L226 352" />
+            <path d="M191 394 L228 372" />
+            <path d="M190 416 L229 394" />
+            <path d="M196 436 L230 416" />
+          </g>
+        </g>
+        {/* lapels */}
+        <path d="M150 336 C166 326 176 322 180 320 L206 420 L178 384 L188 372 Z" fill={suitDark} />
+        <path d="M270 336 C254 326 244 322 240 320 L214 420 L242 384 L232 372 Z" fill={suitDark} />
 
         {/* left arm resting */}
-        <path d="M128 372 C112 400 108 430 112 470" stroke={hoodie} strokeWidth="34" strokeLinecap="round" fill="none" />
+        <path d="M128 372 C112 400 108 430 112 470" stroke={suit} strokeWidth="34" strokeLinecap="round" fill="none" />
       </g>
 
       {/* neck */}
@@ -65,48 +78,54 @@ export default function WavingDev({ className = "" }) {
         <circle cx="274" cy="212" r="14" fill={skinShade} />
         <ellipse cx="210" cy="206" rx="66" ry="74" fill={skin} />
 
-        {/* hair */}
+        {/* hair — voluminous, swept up and back */}
         <path
-          d="M144 200 C134 140 168 112 212 114 C258 116 288 146 276 202 C270 178 256 160 236 154 C246 166 246 172 240 176 C222 160 196 156 172 164 C158 170 148 184 144 200 Z"
+          d="M142 206 C130 150 150 112 196 100 C236 90 276 108 284 150 C288 172 282 192 276 208 C272 186 266 170 254 160 C240 150 220 146 200 148 C176 150 158 162 150 180 C146 190 144 198 142 206 Z"
           fill={hair}
         />
-        <path d="M176 120 C190 98 232 96 246 116 C228 108 200 110 176 120 Z" fill={hair} />
+        {/* volume — tufted top so it reads as hair, swept up and to the right */}
+        <path
+          d="M152 160 C150 132 160 112 176 104 C174 96 182 90 190 92 C196 82 210 80 218 86 C228 78 244 80 250 90 C262 88 274 96 276 108 C286 116 290 132 286 150 C276 130 258 118 236 114 C212 110 186 116 168 134 C160 142 154 150 152 160 Z"
+          fill={hair}
+        />
+        <path d="M172 132 C184 112 206 102 230 102" stroke="#47362b" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d="M206 120 C220 110 240 108 258 114" stroke="#47362b" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".7" />
 
-        {/* light stubble */}
-        <path d="M152 226 C160 284 260 284 268 226 C262 262 234 278 210 278 C186 278 158 262 152 226 Z" fill={hair} opacity=".22" />
+        {/* full beard */}
+        <path
+          d="M144 214 C142 250 160 284 186 296 C198 302 222 302 234 296 C260 284 278 250 276 214 C270 232 266 246 256 254 C244 244 226 240 210 242 C194 240 176 244 164 254 C154 246 150 232 144 214 Z"
+          fill={beard}
+        />
+        {/* moustache */}
+        <path d="M180 246 C190 236 204 236 210 240 C216 236 230 236 240 246 C228 248 220 250 210 248 C200 250 192 248 180 246 Z" fill={beard} />
 
         {/* eyebrows */}
-        <path d="M168 180 Q182 172 196 179" stroke={hair} strokeWidth="5" strokeLinecap="round" fill="none" className="wd-brow" />
-        <path d="M224 179 Q238 172 252 180" stroke={hair} strokeWidth="5" strokeLinecap="round" fill="none" className="wd-brow" />
+        <path d="M164 184 Q180 174 198 182" stroke={hair} strokeWidth="7" strokeLinecap="round" fill="none" className="wd-brow" />
+        <path d="M222 182 Q240 174 256 184" stroke={hair} strokeWidth="7" strokeLinecap="round" fill="none" className="wd-brow" />
 
         {/* eyes (blink) */}
         <g className="wd-blink">
-          <ellipse cx="182" cy="204" rx="6.5" ry="8" fill={hair} />
-          <ellipse cx="238" cy="204" rx="6.5" ry="8" fill={hair} />
-          <circle cx="184.5" cy="201" r="2" fill="#fff" />
-          <circle cx="240.5" cy="201" r="2" fill="#fff" />
+          <ellipse cx="182" cy="206" rx="7" ry="7.5" fill="#2a1c14" />
+          <ellipse cx="238" cy="206" rx="7" ry="7.5" fill="#2a1c14" />
+          <circle cx="184.5" cy="203" r="2" fill="#fff" />
+          <circle cx="240.5" cy="203" r="2" fill="#fff" />
         </g>
 
-        {/* glasses */}
-        <g stroke="#0b0f14" strokeWidth="3.5" fill="#ffffff" fillOpacity=".08">
-          <rect x="162" y="188" width="40" height="32" rx="12" />
-          <rect x="218" y="188" width="40" height="32" rx="12" />
-          <path d="M202 202 Q210 196 218 202" fill="none" />
-        </g>
-
+        {/* nose */}
+        <path d="M206 210 C204 222 200 230 202 234 C206 237 214 237 218 234" stroke={skinShade} strokeWidth="3" fill="none" strokeLinecap="round" />
         {/* cheeks */}
-        <circle cx="166" cy="236" r="9" fill="#ef8a73" opacity=".35" />
-        <circle cx="254" cy="236" r="9" fill="#ef8a73" opacity=".35" />
+        <circle cx="166" cy="228" r="8" fill="#ef8a73" opacity=".2" />
+        <circle cx="254" cy="228" r="8" fill="#ef8a73" opacity=".2" />
 
         {/* smile */}
-        <path d="M186 240 Q210 266 234 240 Q210 252 186 240 Z" fill="#7a2e2a" />
-        <path d="M192 243 Q210 250 228 243" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" opacity=".9" />
+        <path d="M192 254 Q210 272 228 254 Q210 262 192 254 Z" fill="#7a2e2a" />
+        <path d="M197 256 Q210 262 223 256" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" opacity=".9" />
       </g>
 
       {/* right arm — waving */}
       <g className="wd-wave">
-        <path d="M290 370 C318 340 334 300 338 258" stroke={hoodie} strokeWidth="34" strokeLinecap="round" fill="none" />
-        <path d="M338 262 L340 236" stroke={skinShade} strokeWidth="22" strokeLinecap="round" />
+        <path d="M290 370 C318 340 334 300 338 258" stroke={suit} strokeWidth="34" strokeLinecap="round" fill="none" />
+        <path d="M338 262 L340 244" stroke={shirt} strokeWidth="26" strokeLinecap="round" />
         {/* hand */}
         <g transform="translate(342 214)">
           <ellipse cx="0" cy="0" rx="22" ry="24" fill={skin} />
