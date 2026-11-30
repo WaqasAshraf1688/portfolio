@@ -17,9 +17,6 @@ export const site = {
   whatsapp: "https://wa.me/923176862141",
   // Web3Forms access key (free, from https://web3forms.com). Public by design.
   // Leave empty to fall back to opening the visitor's email app.
-  // 30-minute meeting booking page (shown in the Contact section)
-  // Paste your working Calendly event link here; the "Book a call" tab appears automatically.
-  calendly: null,
   contactFormKey: "ed618c14-2a28-41da-930f-a8c59d49fbf6",
   linkedin: "https://www.linkedin.com/in/waqas-ashraf-full-stack-developer/",
   // Lives in /public. Set to null to hide the button.
