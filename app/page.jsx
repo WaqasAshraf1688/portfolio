@@ -631,9 +631,11 @@ export default function Home() {
                   <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-white/90 hover:text-signal">
                     <Icon name="mail" className="h-4 w-4 text-signal" /> {site.email}
                   </a>
-                  <a href="#book" className="flex items-center gap-3 text-white/90 hover:text-signal">
-                    <span className="w-4 text-center text-signal" aria-hidden="true">📅</span> Book a 30-min call
-                  </a>
+                  {site.calendly && (
+                    <a href="#book" className="flex items-center gap-3 text-white/90 hover:text-signal">
+                      <span className="w-4 text-center text-signal" aria-hidden="true">📅</span> Book a 30-min call
+                    </a>
+                  )}
                   <a href={site.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-white/90 hover:text-signal">
                     <Icon name="whatsapp" className="h-4 w-4 text-signal" /> WhatsApp · {site.phone}
                   </a>

@@ -36,6 +36,7 @@ export default function ContactTabs() {
 
   return (
     <div id="book" className="scroll-mt-24">
+      {tabs.length > 1 && (
       <div role="tablist" aria-label="Contact options" className="mb-6 grid grid-cols-2 gap-1 rounded-xl border border-line bg-ink p-1">
         {tabs.map((t) => (
           <button
@@ -53,6 +54,7 @@ export default function ContactTabs() {
           </button>
         ))}
       </div>
+      )}
 
       <div id="panel-message" role="tabpanel" hidden={tab !== "message"}>
         <ContactForm />
