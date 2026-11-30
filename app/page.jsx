@@ -316,21 +316,82 @@ export default function Home() {
               <SectionLabel n="04">Tech stack</SectionLabel>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Tools I ship with.</h2>
             </Reveal>
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {Object.entries(stack).map(([group, items], i) => (
-                <Reveal key={group} delay={i * 70} className="rounded-2xl border border-line bg-panel p-6">
-                  <p className="font-mono text-xs tracking-widest text-mute uppercase">{group}</p>
-                  <ul className="mt-5 space-y-2.5">
-                    {items.map((t) => (
-                      <li key={t} className="flex items-center gap-2.5 text-sm">
-                        <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={80} className="mt-14 overflow-hidden rounded-2xl border border-line bg-[#0b0f14] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+              {/* window chrome */}
+              <div className="flex items-center gap-4 border-b border-line bg-panel px-4 py-3">
+                <div className="flex gap-1.5" aria-hidden="true">
+                  <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+                  <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+                  <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+                </div>
+                <div className="flex gap-1 font-mono text-xs">
+                  <span className="rounded-md border border-line bg-[#0b0f14] px-3 py-1 text-white/90">stack.ts</span>
+                  <span className="hidden px-3 py-1 text-mute sm:inline">README.md</span>
+                </div>
+              </div>
+
+              {/* code */}
+              <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7 sm:p-8 sm:text-sm">
+                <code>
+                  {(() => {
+                    const keyName = (g) =>
+                      g
+                        .replace(/&/g, "And")
+                        .split(/\s+/)
+                        .map((w, i) => (i === 0 ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1)))
+                        .join("");
+                    const lines = [
+                      [<span key="c" className="text-mute/70">{"// The tools I use to ship fast, secure products"}</span>],
+                      [
+                        <span key="e" className="text-violet-400">export const </span>,
+                        <span key="n" className="text-sky-300">stack</span>,
+                        <span key="eq" className="text-white/60"> = {"{"}</span>,
+                      ],
+                      ...Object.entries(stack).map(([group, items]) => [
+                        <span key="k" className="text-cyan-300">{"  " + keyName(group)}</span>,
+                        <span key="col" className="text-white/60">: [</span>,
+                        ...items.flatMap((t, i) => [
+                          <span key={t} className="text-signal">&quot;{t}&quot;</span>,
+                          i < items.length - 1 ? <span key={t + ","} className="text-white/60">, </span> : null,
+                        ]),
+                        <span key="end" className="text-white/60">],</span>,
+                      ]),
+                      [
+                        <span key="cl" className="text-white/60">{"}"} </span>,
+                        <span key="as" className="text-violet-400">as const</span>,
+                        <span key="sc" className="text-white/60">;</span>,
+                      ],
+                      [],
+                      [
+                        <span key="e2" className="text-violet-400">export const </span>,
+                        <span key="n2" className="text-sky-300">principles</span>,
+                        <span key="eq2" className="text-white/60"> = [</span>,
+                        <span key="p1" className="text-amber-300">&quot;clean code&quot;</span>,
+                        <span key="c1" className="text-white/60">, </span>,
+                        <span key="p2" className="text-amber-300">&quot;server-side security&quot;</span>,
+                        <span key="c2" className="text-white/60">, </span>,
+                        <span key="p3" className="text-amber-300">&quot;on-time delivery&quot;</span>,
+                        <span key="c3" className="text-white/60">];</span>,
+                      ],
+                    ];
+                    return lines.map((parts, i) => (
+                      <span key={i} className="grid grid-cols-[2.5rem_1fr] sm:grid-cols-[3rem_1fr]">
+                        <span className="select-none pr-4 text-right text-white/20">{i + 1}</span>
+                        <span className="whitespace-pre-wrap break-words">{parts.length ? parts : " "}</span>
+                      </span>
+                    ));
+                  })()}
+                </code>
+              </pre>
+
+              {/* status bar */}
+              <div className="flex items-center justify-between border-t border-line bg-panel px-4 py-2 font-mono text-[11px] text-mute">
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal" /> main
+                </span>
+                <span>TypeScript · UTF-8</span>
+              </div>
+            </Reveal>
           </div>
         </section>
 
