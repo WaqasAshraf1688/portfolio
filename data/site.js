@@ -15,6 +15,9 @@ export const site = {
   github: "https://github.com/waqasashraf26",
   phone: "+92 317 6862141",
   whatsapp: "https://wa.me/923176862141",
+  // Web3Forms access key (free, from https://web3forms.com). Public by design.
+  // Leave empty to fall back to opening the visitor's email app.
+  contactFormKey: "",
   linkedin: "https://www.linkedin.com/in/waqas-ashraf-full-stack-developer/",
   // Lives in /public. Set to null to hide the button.
   resumeUrl: "/Muhammad_Waqas_Ashraf_CV.pdf",
