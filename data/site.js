@@ -49,7 +49,7 @@ export const projects = [
       "AI features integrated with the OpenAI API",
     ],
     stack: ["Next.js", "React", "Node.js", "MongoDB", "OpenAI API"],
-    live: null,
+    live: "https://senifone.nl/",
     code: null,
     accent: "from-amber-300/25 to-emerald-400/10",
   },
@@ -81,8 +81,7 @@ export const projects = [
       "Encrypted, one-time secret sharing",
     ],
     stack: ["React", "Next.js", "Node.js"],
-    // TODO: add the Cybenty URL
-    live: null,
+    live: "https://cybenty.com/",
     code: null,
     accent: "from-cyan-400/30 to-blue-500/10",
   },
