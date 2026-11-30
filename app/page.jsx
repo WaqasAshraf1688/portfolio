@@ -13,6 +13,7 @@ import {
   securityChecklist,
   education,
   training,
+  upwork,
 } from "@/data/site";
 
 const nav = [
@@ -399,6 +400,102 @@ export default function Home() {
                                       </li>
                 ))}
               </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── UPWORK ───────────────────────────────────── */}
+        <section id="upwork" aria-labelledby="upwork-title" className="scroll-mt-20 border-t border-line py-24">
+          <div className="mx-auto max-w-6xl px-5">
+            <Reveal className="relative overflow-hidden rounded-3xl border border-[#14a800]/30 bg-gradient-to-br from-[#14a800]/[0.10] via-panel to-panel p-7 sm:p-12">
+              <div className="pointer-events-none absolute -top-32 -right-32 h-80 w-80 rounded-full bg-[#14a800]/20 blur-3xl" />
+              <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-sm font-bold tracking-tight text-[#14a800]">Upwork</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#14a800] px-3 py-1 text-xs font-semibold text-white">
+                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2 14.6 7.3l5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9L12 2Z" />
+                      </svg>
+                      {upwork.badge}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1 text-xs text-mute">
+                      <Icon name="check" className="h-3.5 w-3.5 text-signal" /> Verified
+                    </span>
+                  </div>
+
+                  <h2 id="upwork-title" className="mt-6 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+                    Rated by real clients.
+                  </h2>
+
+                  <div className="mt-5 flex items-center gap-3">
+                    <div className="flex text-amber-400" aria-label={`${upwork.rating.toFixed(1)} out of 5 stars`}>
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <svg key={i} viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2 14.6 7.3l5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9L12 2Z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <span className="text-2xl font-bold">{upwork.rating.toFixed(1)}</span>
+                    <span className="text-sm text-mute">({upwork.reviews} reviews)</span>
+                  </div>
+
+                  <dl className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+                    {upwork.stats.map((st) => (
+                      <div key={st.label} className="bg-ink/80 px-4 py-5 text-center">
+                        <dd className="text-2xl font-bold text-white sm:text-3xl">{st.value}</dd>
+                        <dt className="mt-1 text-xs text-mute">{st.label}</dt>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <a
+                      href={upwork.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#14a800] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#108a00]"
+                    >
+                      Hire me on Upwork <Icon name="arrow" className="h-4 w-4" />
+                    </a>
+                    <a
+                      href={upwork.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-lg border border-line px-5 py-3 text-sm font-semibold transition hover:border-white/30"
+                    >
+                      Read all reviews
+                    </a>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {upwork.feedback.map((f) => (
+                    <figure key={f.author} className="rounded-2xl border border-line bg-ink/70 p-6 sm:p-8">
+                      <div className="flex text-amber-400" aria-label="5 out of 5 stars">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <svg key={i} viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2 14.6 7.3l5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9L12 2Z" />
+                          </svg>
+                        ))}
+                      </div>
+                      <blockquote className="mt-4 text-lg leading-relaxed text-white/90">“{f.quote}”</blockquote>
+                      <figcaption className="mt-6 flex items-center gap-3">
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-[#14a800]/20 font-semibold text-[#14a800]">
+                          {f.author[0]}
+                        </span>
+                        <span>
+                          <span className="block text-sm font-semibold">{f.author}</span>
+                          <span className="block text-xs text-mute">
+                            {f.project} · {f.date}
+                          </span>
+                        </span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                  <p className="text-center text-xs text-mute">Verified client review from Upwork</p>
+                </div>
+              </div>
             </Reveal>
           </div>
         </section>

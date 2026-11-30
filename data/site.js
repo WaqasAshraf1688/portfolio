@@ -230,3 +230,27 @@ export const training = [
   "Modern JavaScript (ES6+)",
   "AI Integration for Web Apps (OpenAI API)",
 ];
+
+// Upwork stats — copied from the public profile (update when they change)
+export const upwork = {
+  url: "https://www.upwork.com/freelancers/~01c61849d1c8b48846",
+  title: "Full Stack Developer | MERN, Website Development, ERP, Web App, React",
+  badge: "Top Rated",
+  rating: 5.0,
+  reviews: 5,
+  jobSuccess: "100%",
+  stats: [
+    { value: "100%", label: "Job Success" },
+    { value: "12", label: "Total jobs" },
+    { value: "3.1K", label: "Total hours" },
+  ],
+  feedback: [
+    {
+      quote:
+        "He expertly used MERN stack development skills for a scalable e-commerce website development task with custom features. His code was clean, and delivery was on time.",
+      author: "Amtul Quddus T.",
+      project: "E-commerce website · MERN stack",
+      date: "Dec 2025",
+    },
+  ],
+};
