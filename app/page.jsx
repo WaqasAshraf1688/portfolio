@@ -244,7 +244,7 @@ export default function Home() {
         <section id="experience" className="scroll-mt-20 border-t border-line py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
-              <SectionLabel n="02">Experience</SectionLabel>
+              <SectionLabel n="02">Experience & education</SectionLabel>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">8+ years, intern to full stack.</h2>
             </Reveal>
             <ol className="relative mt-14 border-l border-line pl-8 sm:ml-2">
@@ -275,6 +275,38 @@ export default function Home() {
                 </Reveal>
               ))}
             </ol>
+
+            <div className="mt-20">
+              <Reveal>
+                <h3 className="text-2xl font-bold tracking-tight">Education & training</h3>
+              </Reveal>
+              <div className="mt-8 grid gap-4 md:grid-cols-2">
+                <Reveal delay={60} className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+                  <p className="font-mono text-xs tracking-widest text-mute uppercase">Education</p>
+                  <p className="mt-4 text-lg font-semibold">{education.degree}</p>
+                  <p className="text-sm text-mute">{education.school}</p>
+                  <p className="mt-1 font-mono text-xs text-signal/80">{education.period}</p>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {education.courses.map((c) => (
+                      <span key={c} className="rounded border border-line px-2 py-0.5 text-xs text-mute">
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </Reveal>
+                <Reveal delay={120} className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+                  <p className="font-mono text-xs tracking-widest text-mute uppercase">Professional development</p>
+                  <ul className="mt-4 space-y-2.5">
+                    {training.map((t) => (
+                      <li key={t} className="flex gap-2.5 text-sm">
+                        <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -367,32 +399,6 @@ export default function Home() {
                 </p>
               </Reveal>
 
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
-                <Reveal delay={120} className="rounded-2xl border border-line bg-panel p-6">
-                  <p className="font-mono text-xs tracking-widest text-mute uppercase">Education</p>
-                  <p className="mt-3 font-semibold">{education.degree}</p>
-                  <p className="text-sm text-mute">{education.school}</p>
-                  <p className="mt-1 font-mono text-xs text-signal/80">{education.period}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {education.courses.map((c) => (
-                      <span key={c} className="rounded border border-line px-2 py-0.5 text-xs text-mute">
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </Reveal>
-                <Reveal delay={160} className="rounded-2xl border border-line bg-panel p-6">
-                  <p className="font-mono text-xs tracking-widest text-mute uppercase">Professional development</p>
-                  <ul className="mt-3 space-y-2">
-                    {training.map((t) => (
-                      <li key={t} className="flex gap-2.5 text-sm">
-                        <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </div>
             </div>
           </div>
         </section>
