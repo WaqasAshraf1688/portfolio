@@ -23,15 +23,17 @@ export const site = {
 
 export const highlight = { value: "17+", label: "projects delivered successfully" };
 
-// "Trusted by" strip. To show a real logo, put the file in /public/logos/
-// (SVG or PNG, ideally white/light on transparent) and set `logo` to its path,
-// e.g. logo: "/logos/senifone.svg". Without a logo the name is shown as a wordmark.
+// "Trusted by" panel. Logos live in /public/logos/.
+// shape: "square" (icon logos) or "wide" (wordmarks). bg = tile colour behind a wide logo.
 export const clients = [
-  { name: "Senifone", logo: null },
-  { name: "rootCapture", logo: null },
-  { name: "Stallions Digital Solution", logo: null },
-  { name: "Techstersol", logo: null },
-  { name: "Vgloxx", logo: null },
+  { name: "Senifone", logo: "/logos/senifone.png", shape: "square" },
+  { name: "rootCapture", logo: "/logos/rootcapture.png", shape: "square" },
+  { name: "Cybenty", logo: "/logos/cybenty.png", shape: "wide", bg: "#ffffff" },
+  { name: "Stallions Digital Solution", logo: "/logos/stallions.png", shape: "square" },
+  { name: "Techstersol", logo: "/logos/techstersol.png", shape: "square" },
+  { name: "Neuromorphica", logo: "/logos/neuromorphica.png", shape: "wide", bg: "#ffffff" },
+  { name: "LAWD", logo: "/logos/lawd.png", shape: "wide", bg: "#ffffff" },
+  { name: "Super Solution", logo: "/logos/super-solution.png", shape: "wide", bg: "#000000" },
 ];
 
 export const projects = [
