@@ -18,7 +18,7 @@ export const site = {
   // Leave as null to hide the button.
   resumeUrl: null,
   // Used for SEO / link previews. Update after you deploy.
-  url: "https://waqas-portfolio.vercel.app",
+  url: "https://waqas-ashraf.vercel.app",
 };
 
 export const projects = [
