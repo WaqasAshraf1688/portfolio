@@ -244,13 +244,24 @@ export const upwork = {
     { value: "12", label: "Total jobs" },
     { value: "3.1K", label: "Total hours" },
   ],
+  // Shown in the review slider. Quotes are copied word-for-word from Upwork;
+  // "…" marks where Upwork's public profile cuts the text off.
   feedback: [
     {
       quote:
-        "He expertly used MERN stack development skills for a scalable e-commerce website development task with custom features. His code was clean, and delivery was on time.",
+        "He expertly used MERN stack development skills for a scalable e-commerce website development task with custom features. His code was clean, and delivery was on time. Highly recomme…",
       author: "Amtul Quddus T.",
-      project: "E-commerce website · MERN stack",
-      date: "Dec 2025",
+      project: "Full stack · E-commerce website · MERN stack",
+      date: "Dec 19, 2025",
+      rating: 5.0,
+    },
+    {
+      quote:
+        "His expertise in the as a MERN stack developer or mern stack website developer fuels flawless full‑stack website development, while his commitment to best software development prac…",
+      author: "Hatim Q.",
+      project: "Full stack · React.js, Node.js, JavaScript",
+      date: "Dec 1, 2025",
+      rating: 5.0,
     },
   ],
 };

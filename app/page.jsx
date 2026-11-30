@@ -1,6 +1,7 @@
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
+import ReviewSlider from "@/components/ReviewSlider";
 import {
   site,
   highlight,
@@ -469,31 +470,9 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  {upwork.feedback.map((f) => (
-                    <figure key={f.author} className="rounded-2xl border border-line bg-ink/70 p-6 sm:p-8">
-                      <div className="flex text-amber-400" aria-label="5 out of 5 stars">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <svg key={i} viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
-                            <path d="M12 2 14.6 7.3l5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9L12 2Z" />
-                          </svg>
-                        ))}
-                      </div>
-                      <blockquote className="mt-4 text-lg leading-relaxed text-white/90">“{f.quote}”</blockquote>
-                      <figcaption className="mt-6 flex items-center gap-3">
-                        <span className="grid h-10 w-10 place-items-center rounded-full bg-[#14a800]/20 font-semibold text-[#14a800]">
-                          {f.author[0]}
-                        </span>
-                        <span>
-                          <span className="block text-sm font-semibold">{f.author}</span>
-                          <span className="block text-xs text-mute">
-                            {f.project} · {f.date}
-                          </span>
-                        </span>
-                      </figcaption>
-                    </figure>
-                  ))}
-                  <p className="text-center text-xs text-mute">Verified client review from Upwork</p>
+                <div className="min-w-0">
+                  <ReviewSlider reviews={upwork.feedback} />
+                  <p className="mt-4 text-xs text-mute">Verified client reviews from Upwork</p>
                 </div>
               </div>
             </Reveal>
