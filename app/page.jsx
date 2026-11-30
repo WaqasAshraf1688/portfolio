@@ -1,8 +1,10 @@
+import { Fragment } from "react";
 import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import ReviewSlider from "@/components/ReviewSlider";
 import FigmaToProd from "@/components/FigmaToProd";
+import WavingDev from "@/components/WavingDev";
 import {
   site,
   highlight,
@@ -62,10 +64,11 @@ export default function Home() {
 
       <main id="top">
         {/* ── HERO ─────────────────────────────────────── */}
-        <section className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
+        <section className="relative overflow-hidden pt-28 pb-24 sm:pt-36 sm:pb-28">
           <div className="grid-bg pointer-events-none absolute inset-0" />
           <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-signal/10 blur-3xl" />
-          <div className="relative mx-auto max-w-6xl px-5">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.35fr_1fr]">
+            <div className="order-2 lg:order-1">
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1 text-xs text-mute">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
@@ -74,12 +77,39 @@ export default function Home() {
               Available for full-time & freelance · Remote
             </div>
 
-            <p className="cursor mb-4 font-mono text-sm text-mute">
-              <span className="text-signal">$</span> whoami
+            <p className="mb-3 text-2xl font-semibold text-white/80 sm:text-3xl" aria-hidden="true">
+              <span className="word-in" style={{ "--d": "0.15s" }}>Hi</span>
+              <span className="word-in" style={{ "--d": "0.35s" }}>
+                <span className="hand-wave ml-2">👋</span>
+              </span>
+              <span className="word-in" style={{ "--d": "0.35s" }}>,</span>{" "}
+              <span className="word-in text-signal" style={{ "--d": "0.6s" }}>I’m</span>
             </p>
-            <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-              {site.name}
+            <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-balance sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]">
+              <span className="sr-only">Hi, I’m {site.name}</span>
+              <span aria-hidden="true">
+                {site.name.split(" ").map((word, wi, words) => {
+                  const before = words.slice(0, wi).join(" ").length + (wi ? 1 : 0);
+                  return (
+                    <Fragment key={wi}>
+                      <span className="inline-block whitespace-nowrap">
+                        {word.split("").map((ch, ci) => (
+                          <span key={ci} className="char-in" style={{ "--d": `${0.85 + (before + ci) * 0.045}s` }}>
+                            {ch}
+                          </span>
+                        ))}
+                      </span>
+                      {wi < words.length - 1 && " "}
+                    </Fragment>
+                  );
+                })}
+              </span>
             </h1>
+            <span
+              aria-hidden="true"
+              className="word-in mt-4 block h-1 w-24 origin-left rounded-full bg-gradient-to-r from-signal to-cyan-300"
+              style={{ "--d": "1.9s" }}
+            />
             <p className="mt-5 max-w-3xl text-2xl font-medium text-balance text-white/90 sm:text-3xl">
               {site.tagline.split("secure")[0]}
               <span className="bg-gradient-to-r from-signal to-cyan-300 bg-clip-text text-transparent">secure</span>
@@ -121,7 +151,11 @@ export default function Home() {
                 </a>
               </div>
             </div>
+            </div>
 
+            <div className="order-1 mx-auto w-full max-w-[260px] sm:max-w-[320px] lg:order-2 lg:max-w-none">
+              <WavingDev className="w-full" />
+            </div>
           </div>
         </section>
 

@@ -58,3 +58,105 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
   .cursor::after { animation: none; }
 }
+
+/* ── Waving developer ───────────────────────────── */
+.wd-wave {
+  transform-box: view-box;
+  transform-origin: 292px 372px; /* shoulder */
+  animation: wd-wave 2.4s ease-in-out 0.4s infinite;
+}
+@keyframes wd-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(-14deg); }
+  20% { transform: rotate(8deg); }
+  30% { transform: rotate(-14deg); }
+  40% { transform: rotate(8deg); }
+  50% { transform: rotate(-6deg); }
+}
+.wd-lines { animation: wd-lines 2.4s ease-in-out 0.4s infinite; }
+@keyframes wd-lines {
+  0%, 55%, 100% { opacity: 0; }
+  10%, 45% { opacity: 1; }
+}
+.wd-head {
+  transform-box: view-box;
+  transform-origin: 210px 300px;
+  animation: wd-head 2.4s ease-in-out 0.4s infinite;
+}
+@keyframes wd-head {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  45% { transform: rotate(2deg); }
+}
+.wd-blink {
+  transform-box: view-box;
+  transform-origin: 210px 204px;
+  animation: wd-blink 4.5s infinite;
+}
+@keyframes wd-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.1); }
+}
+.wd-bubble {
+  transform-box: view-box;
+  transform-origin: 70px 160px; /* bubble tail */
+  animation:
+    wd-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.9s both,
+    wd-bob 3s ease-in-out 1.6s infinite;
+}
+@keyframes wd-pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes wd-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.wd-float { animation: wd-bob 4s ease-in-out infinite; }
+.wd-float-2 { animation-delay: -2s; }
+.wd-spin {
+  transform-box: view-box;
+  transform-origin: 210px 250px;
+  animation: wd-spin 40s linear infinite;
+}
+@keyframes wd-spin { to { transform: rotate(360deg); } }
+
+/* ── Hero word / letter animation ───────────────── */
+.word-in {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em) rotate(6deg) scale(0.9);
+  animation: word-in 0.7s cubic-bezier(0.2, 0.9, 0.2, 1.2) forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes word-in {
+  to { opacity: 1; transform: none; }
+}
+.char-in {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.7em);
+  filter: blur(6px);
+  animation: char-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes char-in {
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.hand-wave {
+  display: inline-block;
+  transform-origin: 70% 80%;
+  animation: hand-wave 2.4s ease-in-out 0.8s infinite;
+}
+@keyframes hand-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-wave, .wd-lines, .wd-head, .wd-blink, .wd-bubble, .wd-float, .wd-spin,
+  .hand-wave { animation: none; }
+  .word-in, .char-in { animation: none; opacity: 1; transform: none; filter: none; }
+}
